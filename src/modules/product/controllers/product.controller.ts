@@ -1,5 +1,14 @@
-import { Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { ProductService } from '../services/product.service';
+import { ProductDto } from '../dtos/product.dto';
 
 @Controller('api/v1/products')
 export class ProductoController {
@@ -10,18 +19,23 @@ export class ProductoController {
     return this.productService.getProducts();
   }
 
+  @Get(':id')
+  getProductById(@Param('id') id: string) {
+    return this.productService.getProductById(id);
+  }
+
   @Post()
-  createProduct(): string {
-    return 'Implementando Creacion de Productos';
+  createProduct(@Body() body: ProductDto) {
+    return this.productService.createProduct(body);
   }
 
-  @Put()
-  updateProduct(): string {
-    return 'Implementando Actualizacion de Productos';
+  @Put(':id')
+  updateProduct(@Param('id') id: string, @Body() body: ProductDto) {
+    return this.productService.updateProduct(id, body);
   }
 
-  @Delete()
-  deleteProduct(): string {
-    return 'Implementando Eliminacion de Productos';
+  @Delete(':id')
+  deleteProduct(@Param('id') id: string) {
+    return this.productService.deleteProduct(id);
   }
 }
